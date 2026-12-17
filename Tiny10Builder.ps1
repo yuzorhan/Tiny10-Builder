@@ -1,22 +1,3 @@
-<#
-    tiny10 core builder - WINDOWS 10 ONLY
-
-    Adapted from the tiny11 core builder. Differences from the Windows 11 version:
-      - Refuses to run on anything that is not Windows 10 (build 10240 - 21999).
-        Windows 11 images (build 22000+) are rejected before anything is copied.
-      - Removed Windows 11-only tweaks: TPM / Secure Boot / CPU / RAM bypass,
-        BypassNRO, Chat icon, Copilot, Dev Home, Start pins policy, LA57 package.
-      - boot.wim is no longer modified (Windows 10 setup has no hardware checks).
-      - App removal list is the Windows 10 provisioned app list.
-      - OneDrive installer is removed from SysWOW64 as well as System32.
-      - Added Windows 10 equivalents: News and Interests, Meet Now, Cortana.
-      - Fixed bugs: undefined $ScratchDisk, ">null" creating a file named "null",
-        hard-coded C:\ paths, bad Rename-Item, wrong ESD index prompt.
-
-    Only amd64 (x64) and arm64 images are supported.
-    For test / VM use only: the result cannot be serviced or updated.
-#>
-
 if ((Get-ExecutionPolicy) -eq 'Restricted') {
     Write-Host "Your current PowerShell Execution Policy is set to Restricted, which prevents scripts from running. Do you want to change it to RemoteSigned? (yes/no)"
     $response = Read-Host
